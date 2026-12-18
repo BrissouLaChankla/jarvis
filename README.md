@@ -20,6 +20,6 @@ Ne pas committer `.env.local` ni le mot de passe.
 ## Pages
 
 - `/` — vue du matin et usage des outils
-- `/seo` — pages en hausse / en baisse (vide tant que Search Console et Umami manquent)
+- `/seo` — pages en hausse / en baisse (vide tant que Search Console et Umami manquent). Umami se lit via `UMAMI_SHARE_URL`, ou via la clé API si elle est présente.
 - `/notes` — notes texte
 - `/todos` — liste courte, sans IA

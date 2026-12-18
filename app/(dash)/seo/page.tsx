@@ -27,16 +27,23 @@ function MoveList({ items, empty }: { items: PageMove[]; empty: string }) {
 export default async function SeoPage() {
   const seo = await loadSeo();
   const waiting = !seo.gscReady && !seo.umamiReady;
+  const shareFailedEmpty =
+    Boolean(seo.umamiError) &&
+    !seo.gscReady &&
+    seo.gaining.length === 0 &&
+    seo.losing.length === 0;
 
   return (
     <main>
       <h1>SEO</h1>
       <p className="lede">Pages qui montent, pages qui baissent.</p>
 
-      {waiting ? (
+      {waiting || shareFailedEmpty ? (
         <div className="card">
           <p className="empty">
-            Pas encore de chiffres. Search Console et Umami ne sont pas branchés.
+            {seo.umamiError
+              ? "Pas encore de chiffres. Umami n’a pas pu être lu."
+              : "Pas encore de chiffres. Search Console et Umami ne sont pas branchés."}
           </p>
           <p className="hint">Aucun nombre n’est inventé en attendant.</p>
         </div>
@@ -54,6 +61,12 @@ export default async function SeoPage() {
           ) : null}
           {seo.gscError ? <p className="error">{seo.gscError}</p> : null}
           {seo.umamiError ? <p className="error">{seo.umamiError}</p> : null}
+          {seo.umamiStats ? (
+            <p className="hint" style={{ marginBottom: 16 }}>
+              7 derniers jours : {seo.umamiStats.pageviews} pages vues, {seo.umamiStats.visitors}{" "}
+              visiteurs, {seo.umamiStats.visits} visites.
+            </p>
+          ) : null}
 
           <div className="cols">
             <section>
